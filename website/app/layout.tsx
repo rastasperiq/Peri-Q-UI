@@ -23,7 +23,7 @@ const bigShoulders = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "RastasperiQ | Flame. Flavour. Vibes.",
+    default: "RastasperiQ: flame-grilled chesanyama in Bloemfontein",
     template: "%s | RastasperiQ",
   },
   description: siteConfig.description,

@@ -498,6 +498,25 @@ button:disabled { cursor: not-allowed; }
   );
 }
 
+/* Home page photo layer: settles from a slow zoom on load (plays before hydration). */
+@keyframes fire-settle {
+  from { opacity: 0.35; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+.fire-settle {
+  transform: scale(1.03);
+  animation: fire-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fire-settle { animation: none; transform: none; }
+}
+
+/* Home page section headings in sentence case (other pages keep the caps style). */
+.section-title.sentence {
+  text-transform: none;
+  line-height: 0.95;
+}
+
 .eyebrow-ember {
   color: var(--color-orange);
 }

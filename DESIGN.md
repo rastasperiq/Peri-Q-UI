@@ -48,3 +48,10 @@ The web uses a 150ms quick duration and a smooth-out curve for brief, interrupti
 ## Verification boundary
 
 Source tests and local rendered fixtures cover the shared system and checkout states. They do not certify physical-device accessibility, every native screen, merchant card entry or live payments. Preserve those limits in future release reports.
+
+## Home page fire imagery ("Fire behind the plate", December 2026)
+
+- The home hero and the "Find us" section sit on a full-bleed photo of flames and embers on a grill (`website/public/brand/fire-*`, generated with Nano Banana). It is mood only and never shows food: the plates on the page are always the restaurant's own menu photos and cut-outs.
+- `FireBackdrop` (`website/components/home/fire-backdrop.tsx`) serves the wide crop (900/1344px) on md+ and the tall crop (540/756px) on phones, as WebP with JPEG fallback. Copy always sits on Soot `#141110` at 78% opacity or more; the hero's bottom edge fades to solid Soot.
+- Motion: the photo settles from scale 1.12 to 1.03 on load (`.fire-settle`, 2.6s) and drifts with GSAP ScrollTrigger (0.28x in the hero, gentler in "Find us"). Reduced motion: still photo.
+- Home section headings use `.section-title.sentence` (sentence case). No caps label above home headings; the hero line carries "Flame-grilled chesanyama in Bloemfontein" instead.
