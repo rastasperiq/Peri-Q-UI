@@ -41,8 +41,7 @@ export function CategoryChapters({ chapters }: { chapters: Chapter[] }) {
   return (
     <section ref={sectionRef} className="stage section-pad border-t border-white/6">
       <div className="site-shell">
-        <p className="eyebrow eyebrow-ember">The menu by category</p>
-        <h2 className="section-title mt-4 text-cream">Choose your fire.</h2>
+        <h2 className="section-title sentence text-cream">Choose your fire.</h2>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {chapters.map((chapter, index) => (

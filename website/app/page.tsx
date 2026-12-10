@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CreditCard, Flame, MapPin, ShieldCheck, Truck, UtensilsCrossed } from "lucide-react";
 import { CategoryChapters, type Chapter } from "@/components/home/category-chapters";
+import { FireBackdrop } from "@/components/home/fire-backdrop";
 import { HeroGrill, type HeroPlate } from "@/components/home/hero-grill";
 import { OffTheGrill, type GrillDish } from "@/components/home/off-the-grill";
 import { SocialLinks } from "@/components/social-links";
@@ -105,8 +106,7 @@ export default async function HomePage() {
         <div className="site-shell">
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
             <div>
-              <p className="eyebrow">How it works</p>
-              <h2 className="section-title mt-5">From phone to flame in four steps.</h2>
+              <h2 className="section-title sentence">From phone to flame in four steps.</h2>
             </div>
             <p className="max-w-xl text-base leading-8 text-ash lg:ml-auto">
               Order on this website or in the RastasperiQ app. Both use the same kitchen, the same menu and the same prices.
@@ -140,11 +140,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="visit" className="stage stage-glow section-pad overflow-hidden">
+      <section id="visit" className="stage section-pad overflow-hidden">
+        <FireBackdrop speed={0.2} className="-inset-y-[15%]" imgClassName="object-[50%_100%] md:object-[62%_60%]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[rgba(20,17,16,0.8)] md:bg-[linear-gradient(90deg,rgba(20,17,16,0.95)_0%,rgba(20,17,16,0.78)_45%,rgba(20,17,16,0.22)_100%)]" />
         <div className="site-shell grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
-            <p className="eyebrow eyebrow-ember">Come through</p>
-            <h2 className="section-title mt-5 max-w-[12ch] text-cream">Find the flame in Bloemfontein.</h2>
+            <h2 className="section-title sentence max-w-[12ch] text-cream">Find us on King Edward Road.</h2>
             <p className="mt-6 max-w-lg text-base leading-8 text-smoke">
               Collect your order on King Edward Road, or contact the team before you head out.
             </p>
@@ -183,8 +184,7 @@ export default async function HomePage() {
       <section id="contact" className="section-pad bg-peri-red text-white">
         <div className="site-shell grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-white/70">Stay connected</p>
-            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-none sm:text-7xl">Questions? We&apos;re here.</h2>
+            <h2 className="font-display text-5xl font-extrabold leading-[0.95] sm:text-7xl">Questions? We&apos;re here.</h2>
             <p className="mt-5 max-w-2xl text-base leading-8 text-white/80">
               Message, call, or email the team for help with an order or the RastasperiQ app.
             </p>

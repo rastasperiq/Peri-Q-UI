@@ -54,8 +54,7 @@ export function OffTheGrill({ dishes }: { dishes: GrillDish[] }) {
       <div className="site-shell">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow eyebrow-ember">Off the grill</p>
-            <h2 className="section-title mt-4 text-cream">Every plate on the menu.</h2>
+            <h2 className="section-title sentence text-cream">Every plate on the menu.</h2>
           </div>
           <Link href="/menu/" className="button button-ghost self-start sm:self-auto">
             Full menu

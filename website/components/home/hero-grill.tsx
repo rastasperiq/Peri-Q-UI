@@ -8,6 +8,7 @@ import type { AppSettings } from "@/lib/menu";
 import { canHover, getGsap, prefersReducedMotion } from "@/lib/motion";
 import { siteConfig } from "@/lib/site";
 import { Embers } from "./embers";
+import { FireBackdrop } from "./fire-backdrop";
 import { OpenBadge } from "./open-badge";
 
 export type HeroPlate = {
@@ -83,19 +84,19 @@ export function HeroGrill({ settings, special, sidePlates }: HeroGrillProps) {
   const orderHref = special?.id ? `/menu/?item=${encodeURIComponent(special.id)}` : "/menu/";
 
   return (
-    <section ref={stageRef} className="stage stage-glow grill-lines overflow-hidden">
+    <section ref={stageRef} className="stage overflow-hidden">
+      <FireBackdrop settle priority imgClassName="object-[50%_100%] md:object-[62%_60%]" />
+      {/* Shade: copy sits on Soot; the fire stays lit behind the plate (right on desktop, top on phones). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(20,17,16,0.55)_0%,rgba(20,17,16,0.25)_30%,rgba(20,17,16,0.86)_52%,rgba(20,17,16,0.94)_100%)] md:bg-[linear-gradient(90deg,rgba(20,17,16,0.94)_0%,rgba(20,17,16,0.78)_38%,rgba(20,17,16,0.15)_66%,rgba(20,17,16,0.05)_100%),linear-gradient(0deg,rgba(20,17,16,1)_0%,rgba(20,17,16,0)_30%)]" />
       <Embers />
       <div className="site-shell grid items-center gap-x-10 gap-y-8 py-8 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.05fr] lg:py-16">
         <div className="relative z-10 order-2 max-w-2xl lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1">
-          <div data-hero-line className="flex flex-wrap items-center gap-3">
-            <p className="eyebrow eyebrow-ember">Bloemfontein · flame-grilled chesanyama</p>
-          </div>
-          <h1 data-hero-line className="display-title mt-6">
+          <h1 data-hero-line className="display-title">
             Food with
             <span className="block text-orange">proper fire.</span>
           </h1>
-          <p data-hero-line className="mt-6 max-w-xl text-base leading-8 text-smoke sm:text-lg">
-            Pap, wors, liver and meat off the grill, the way King Edward Road knows it.
+          <p data-hero-line className="mt-6 max-w-xl text-base leading-8 text-cream/85 sm:text-lg">
+            Flame-grilled chesanyama in Bloemfontein: pap, wors, liver and meat off the grill, the way King Edward Road knows it.
             Order online, choose pickup or delivery, and follow your order as it cooks.
           </p>
 
